@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: santra
+  namespace: santra
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: santra
+
+  template:
+    metadata:
+      labels:
+        app: santra
+
+    spec:
+      containers:
+        - name: santra
+          image: ashishwayachal12/santra:v1
+
+          ports:
+            - containerPort: 80
